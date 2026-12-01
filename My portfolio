@@ -1,0 +1,642 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LukzNG | Lucas Lescano — Edición de Video & Setup de Streams</title>
+  <meta name="description" content="Portfolio profesional de Lucas Lescano (LukzNG). Edición de video de alta retención y configuración técnica completa para streamers y creadores de contenido.">
+
+  <!-- Google Fonts: Inter y Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind para mantener la paleta exacta y tipografías -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#0f1115',
+            bgCard: '#181b20',
+            bgCardHover: '#1f232a',
+            borderSubtle: '#262b34',
+            textMain: '#f3f4f6',
+            textMuted: '#9ca3af',
+            accentViolet: '#8b5cf6',
+            accentVioletDark: '#7c3aed',
+            accentEmerald: '#10b981',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-bgMain text-textMain font-sans antialiased selection:bg-accentViolet selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. NAVBAR MINIMALISTA (Fija en la parte superior)
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-bgMain/85 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo / Marca Principal -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-accentViolet to-accentVioletDark flex items-center justify-center font-display font-extrabold text-white text-sm shadow-lg shadow-accentViolet/20 group-hover:scale-105 transition-transform">
+          L
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-white">
+          Lukz<span class="text-accentViolet">NG</span>
+        </span>
+      </a>
+
+      <!-- Enlaces de navegación (Ocultos en celulares muy pequeños, visibles desde tablet/desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-textMuted">
+        <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+        <a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a>
+        <a href="#proceso" class="hover:text-white transition-colors">Cómo trabajo</a>
+      </nav>
+
+      <!-- Botón CTA de barra superior -->
+      <a href="#contacto" class="inline-flex items-center gap-2 bg-accentViolet hover:bg-accentVioletDark text-white text-sm font-semibold px-4 py-2 rounded-xl transition-all shadow-md shadow-accentViolet/15">
+        <span>Contactame</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO / PORTADA PRINCIPAL
+         ===================================================================== -->
+    <section class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 border-b border-borderSubtle overflow-hidden">
+      <!-- Resplandor ambiental sutil en el fondo -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] sm:w-[700px] h-[300px] bg-accentViolet/15 blur-[120px] rounded-full"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10">
+        
+        <!-- Badge de disponibilidad y marca -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-bgCard border border-borderSubtle text-xs sm:text-sm font-medium text-textMuted mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentEmerald opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accentEmerald"></span>
+          </span>
+          <span>Lucas Lescano <span class="text-borderSubtle mx-1">|</span> <strong class="text-white font-semibold">LukzNG</strong> · Disponible para proyectos</span>
+        </div>
+
+        <!-- Titular principal enfocado en beneficio -->
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-white leading-[1.15] mb-6">
+          Vos preocupate por prender directo. <br class="hidden sm:block">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentViolet to-purple-300">
+            Yo me encargo de la edición y lo técnico.
+          </span>
+        </h1>
+
+        <!-- Subtítulo claro y directo -->
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-textMuted leading-relaxed mb-9">
+          Soy <strong class="text-textMain font-medium">Lucas Lescano (LukzNG)</strong>. Ayudo a streamers y creadores de contenido de Twitch, Kick y YouTube a escalar su canal con <span class="text-textMain">edición dinámica</span> y <span class="text-textMain">configuración integral de OBS</span>, optimizando tu flujo para que solo te enfoques en crear.
+        </p>
+
+        <!-- Botones de acción principales -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <a href="#contacto" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accentViolet hover:bg-accentVioletDark text-white font-semibold px-7 py-3.5 rounded-xl transition-all shadow-lg shadow-accentViolet/25">
+            <span>Contactame ahora</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </a>
+          <a href="#servicios" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-bgCard hover:bg-bgCardHover text-textMain border border-borderSubtle font-semibold px-7 py-3.5 rounded-xl transition-all">
+            <span>Ver servicios</span>
+          </a>
+        </div>
+
+        <!-- Etiquetas rápidas de especialización -->
+        <div class="mt-12 pt-8 border-t border-borderSubtle/70 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-textMuted">
+          <span class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle">🎬 Reels, TikToks & Shorts</span>
+          <span class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle">📺 Videos para YouTube</span>
+          <span class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle">🎙️ Setup & Audio en OBS</span>
+          <span class="px-3 py-1.5 rounded-lg bg-bgCard border border-borderSubtle">⚡ Optimización de FPS / Bitrate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SERVICIOS (2 bloques bien diferenciados)
+         ===================================================================== -->
+    <section id="servicios" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Encabezado de sección -->
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-wider text-accentViolet">Qué hago por tu canal</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">
+            Dos soluciones clave para crecer sin frenarte
+          </h2>
+          <p class="text-textMuted mt-3 text-sm sm:text-base">
+            Entiendo el ritmo del streaming desde adentro: no solo entrego un archivo o configuro un programa, armo un sistema cómodo para tu día a día.
+          </p>
+        </div>
+
+        <!-- Grilla de 2 tarjetas de servicio -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          
+          <!-- BLOQUE 1: EDICIÓN DE VIDEO -->
+          <div class="bg-bgCard border border-borderSubtle hover:border-accentViolet/50 rounded-2xl p-6 sm:p-8 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-accentViolet/15 border border-accentViolet/30 flex items-center justify-center text-accentViolet mb-6">
+                <!-- Icono SVG Edición -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                Edición de Video para Creadores
+              </h3>
+              <p class="text-textMuted text-sm sm:text-base leading-relaxed mb-6">
+                Transformo tus directos y grabaciones en piezas dinámicas pensadas para mantener la atención desde el primer segundo y atraer audiencia nueva a tus streams.
+              </p>
+
+              <!-- Lista de beneficios -->
+              <ul class="space-y-3 text-sm text-textMain">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Formato Vertical (Reels, TikTok, Shorts):</strong> ritmo ágil, zooms estratégicos y cortes sin tiempos muertos.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Subtítulos dinámicos y efectos:</strong> tipografía legible, énfasis visual y recursos sonoros bien medidos.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Videos y resúmenes para YouTube:</strong> narrativa clara a partir de tus mejores momentos en vivo.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Entregas listas para publicar:</strong> exportación optimizada según cada plataforma.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- BLOQUE 2: CONFIGURACIÓN DE STREAMS -->
+          <div class="bg-bgCard border border-borderSubtle hover:border-accentViolet/50 rounded-2xl p-6 sm:p-8 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-accentEmerald/15 border border-accentEmerald/30 flex items-center justify-center text-accentEmerald mb-6">
+                <!-- Icono SVG Setup / Sliders -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                </svg>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                Configuración Técnica de Streams
+              </h3>
+              <p class="text-textMuted text-sm sm:text-base leading-relaxed mb-6">
+                Dejo tu entorno de transmisión ordenado, estable y con calidad profesional para que no pierdas tiempo peleando con configuraciones ni caídas de rendimiento.
+              </p>
+
+              <!-- Lista de beneficios -->
+              <ul class="space-y-3 text-sm text-textMain">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>OBS Studio desde cero:</strong> organización limpia de escenas (Inicio, Just Chatting, Juego, Pausa) y fuentes.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Optimización de rendimiento:</strong> ajuste exacto de bitrate, resolución y codificador según tu PC e internet.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Audio limpio y sin saturación:</strong> filtros de micrófono (compresor, puerta de ruido, limitador) y pistas separadas.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-accentEmerald font-bold mt-0.5">✓</span>
+                  <span><strong>Alertas y chatbots:</strong> integración completa para Twitch, Kick o YouTube lista para interactuar con tu chat.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TRABAJOS / PROYECTOS (MODULAR Y FÁCIL DE EDITAR)
+         =====================================================================
+         GUÍA RÁPIDA PARA LUCAS (CÓMO AGREGAR TUS VIDEOS):
+         1. Cada proyecto está dentro de un bloque <article class="project-card ...">.
+         2. Para agregar un proyecto nuevo en el futuro, simplemente copiá y pegá
+            uno de los bloques <article> completos debajo del último.
+         3. Para poner un video real de YouTube o Google Drive:
+            - Borrá el <div class="video-placeholder ..."> que está adentro de
+              <div class="video-wrapper ...">
+            - Y pegá el código <iframe> que te da YouTube ("Compartir -> Incorporar")
+              o Google Drive ("Abrir en ventana nueva -> Insertar elemento")
+              agregándole la clase: class="w-full h-full border-0"
+         ===================================================================== -->
+    <section id="proyectos" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-borderSubtle">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Encabezado de Proyectos -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-accentViolet">Catálogo en crecimiento</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">
+              Proyectos y Muestras de Trabajo
+            </h2>
+            <p class="text-textMuted mt-2 text-sm sm:text-base max-w-2xl">
+              Espacio modular donde voy sumando mis ediciones recientes y configuraciones de stream.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-2 text-xs font-medium text-accentEmerald bg-accentEmerald/10 border border-accentEmerald/25 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+            <span>●</span> Actualizado progresivamente
+          </span>
+        </div>
+
+        <!-- GRILLA DE TARJETAS DE PROYECTOS (3 columnas en desktop, 1 en móvil) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- ===============================================================
+               TARJETA DE PROYECTO #1 (Edición Vertical)
+               =============================================================== -->
+          <article class="project-card bg-bgCard border border-borderSubtle hover:border-accentViolet/50 rounded-2xl overflow-hidden flex flex-col transition-all group">
+            
+            <!-- CONTENEDOR DE VIDEO O VISTA PREVIA (Relación 16:9) -->
+            <div class="video-wrapper relative aspect-video bg-[#12151a] border-b border-borderSubtle overflow-hidden">
+              
+              <!-- REEMPLAZAR ESTE DIV POR TU <iframe> DE YOUTUBE O DRIVE CUANDO TENGAS EL VIDEO -->
+              <div class="video-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accentViolet/10 via-bgCard to-[#12151a]">
+                <div class="w-12 h-12 rounded-full bg-accentViolet/20 border border-accentViolet/40 flex items-center justify-center text-accentViolet mb-3 group-hover:scale-110 transition-transform">
+                  <!-- Icono Play -->
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-white">Espacio listo para video</span>
+                <span class="text-[11px] text-textMuted mt-1">Formato Reel / TikTok / Short</span>
+              </div>
+              <!-- FIN DEL PLACEHOLDER -->
+
+            </div>
+
+            <!-- CONTENIDO DE TEXTO DE LA TARJETA #1 -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Etiquetas de categoría y estado -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-accentViolet/15 text-accentViolet border border-accentViolet/25">
+                    Edición Vertical
+                  </span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-bgMain text-textMuted border border-borderSubtle">
+                    Espacio listo / Muestra
+                  </span>
+                </div>
+
+                <!-- Título del proyecto -->
+                <h3 class="font-display font-bold text-lg text-white mb-2">
+                  Edición de Shorts / Clips de alto impacto
+                </h3>
+
+                <!-- Descripción breve -->
+                <p class="text-sm text-textMuted leading-relaxed">
+                  Corte dinámico de mejores jugadas o momentos graciosos en stream, con subtítulos animados, zooms al ritmo y ganancia de retención en los primeros 3 segundos.
+                </p>
+              </div>
+            </div>
+          </article>
+          <!-- FIN TARJETA #1 -->
+
+
+          <!-- ===============================================================
+               TARJETA DE PROYECTO #2 (Setup OBS)
+               =============================================================== -->
+          <article class="project-card bg-bgCard border border-borderSubtle hover:border-accentViolet/50 rounded-2xl overflow-hidden flex flex-col transition-all group">
+            
+            <!-- CONTENEDOR DE VIDEO O CAPTURA (Relación 16:9) -->
+            <div class="video-wrapper relative aspect-video bg-[#12151a] border-b border-borderSubtle overflow-hidden">
+              
+              <!-- REEMPLAZAR ESTE DIV POR TU <iframe> O IMAGEN DE CAPTURA DE OBS -->
+              <div class="video-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-accentEmerald/10 via-bgCard to-[#12151a]">
+                <div class="w-12 h-12 rounded-full bg-accentEmerald/20 border border-accentEmerald/40 flex items-center justify-center text-accentEmerald mb-3 group-hover:scale-110 transition-transform">
+                  <!-- Icono Configuración / Monitor -->
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-white">Espacio listo para demostración</span>
+                <span class="text-[11px] text-textMuted mt-1">Escenas, audio y perfil de OBS</span>
+              </div>
+              <!-- FIN DEL PLACEHOLDER -->
+
+            </div>
+
+            <!-- CONTENIDO DE TEXTO DE LA TARJETA #2 -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Etiquetas de categoría y estado -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-accentEmerald/15 text-accentEmerald border border-accentEmerald/25">
+                    Setup OBS
+                  </span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-bgMain text-textMuted border border-borderSubtle">
+                    Espacio listo / Muestra
+                  </span>
+                </div>
+
+                <!-- Título del proyecto -->
+                <h3 class="font-display font-bold text-lg text-white mb-2">
+                  Setup completo de OBS y escenas
+                </h3>
+
+                <!-- Descripción breve -->
+                <p class="text-sm text-textMuted leading-relaxed">
+                  Estructura profesional de escenas, transiciones fluidas, alertas conectadas al chat y cadena de filtros de audio para transmisión estable sin pérdida de cuadros.
+                </p>
+              </div>
+            </div>
+          </article>
+          <!-- FIN TARJETA #2 -->
+
+
+          <!-- ===============================================================
+               TARJETA DE PROYECTO #3 (Edición YouTube)
+               =============================================================== -->
+          <article class="project-card bg-bgCard border border-borderSubtle hover:border-accentViolet/50 rounded-2xl overflow-hidden flex flex-col transition-all group">
+            
+            <!-- CONTENEDOR DE VIDEO O VISTA PREVIA (Relación 16:9) -->
+            <div class="video-wrapper relative aspect-video bg-[#12151a] border-b border-borderSubtle overflow-hidden">
+              
+              <!-- REEMPLAZAR ESTE DIV POR TU <iframe> DE YOUTUBE O DRIVE CUANDO TENGAS EL VIDEO -->
+              <div class="video-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-purple-500/10 via-bgCard to-[#12151a]">
+                <div class="w-12 h-12 rounded-full bg-accentViolet/20 border border-accentViolet/40 flex items-center justify-center text-accentViolet mb-3 group-hover:scale-110 transition-transform">
+                  <!-- Icono Play -->
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+                <span class="text-xs font-semibold text-white">Espacio listo para video</span>
+                <span class="text-[11px] text-textMuted mt-1">Formato Horizontal 16:9 (YouTube)</span>
+              </div>
+              <!-- FIN DEL PLACEHOLDER -->
+
+            </div>
+
+            <!-- CONTENIDO DE TEXTO DE LA TARJETA #3 -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Etiquetas de categoría y estado -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-accentViolet/15 text-accentViolet border border-accentViolet/25">
+                    Edición YouTube
+                  </span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-bgMain text-textMuted border border-borderSubtle">
+                    Espacio listo / Muestra
+                  </span>
+                </div>
+
+                <!-- Título del proyecto -->
+                <h3 class="font-display font-bold text-lg text-white mb-2">
+                  Resumen de directo para YouTube
+                </h3>
+
+                <!-- Descripción breve -->
+                <p class="text-sm text-textMuted leading-relaxed">
+                  Recopilación estructurada de un stream largo convertido en un video entretenido para YouTube, con narrativa clara, música de fondo nivelada y apoyo visual.
+                </p>
+              </div>
+            </div>
+          </article>
+          <!-- FIN TARJETA #3 -->
+
+          <!-- ===============================================================
+               PARA AGREGAR UN PROYECTO #4: PEGÁ UNA COPIA DE <article> AQUÍ ABAJO
+               =============================================================== -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CÓMO TRABAJO (3 pasos simples numerados)
+         ===================================================================== -->
+    <section id="proceso" class="py-16 sm:py-24 px-4 sm:px-6 border-b border-borderSubtle bg-[#0c0e12]">
+      <div class="max-w-6xl mx-auto">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-wider text-accentViolet">Flujo de trabajo</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white mt-2">
+            Simple, directo y sin vueltas
+          </h2>
+          <p class="text-textMuted mt-3 text-sm sm:text-base">
+            Así organizamos cada pedido para que tengas claridad desde el primer mensaje hasta la entrega final.
+          </p>
+        </div>
+
+        <!-- 3 Pasos en columnas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          
+          <!-- Paso 01 -->
+          <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 relative">
+            <span class="font-display font-extrabold text-4xl text-accentViolet/30 block mb-4">01</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2">
+              Contacto y diagnóstico
+            </h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Me contás qué necesitás (clips, videos largos o armar/mejorar tu stream), vemos tus referencias, tu equipo actual y definimos objetivos claros.
+            </p>
+          </div>
+
+          <!-- Paso 02 -->
+          <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 relative">
+            <span class="font-display font-extrabold text-4xl text-accentViolet/30 block mb-4">02</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2">
+              Producción / Configuración
+            </h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Me pongo manos a la obra: edito el material cuidando el ritmo y la retención, o configuro tu OBS, escenas y audio dejando todo ordenado y probado.
+            </p>
+          </div>
+
+          <!-- Paso 03 -->
+          <div class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 relative">
+            <span class="font-display font-extrabold text-4xl text-accentViolet/30 block mb-4">03</span>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-white mb-2">
+              Entrega y ajustes
+            </h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Revisamos juntos el resultado, aplicamos los ajustes finos que hagan falta y te dejo todo listo para publicar o salir en vivo con tranquilidad.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTACTO / CTA FINAL
+         ===================================================================== -->
+    <section id="contacto" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+      <!-- Glow sutil inferior -->
+      <div class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-accentViolet/15 blur-[120px] rounded-full"></div>
+
+      <div class="max-w-4xl mx-auto relative z-10">
+        <div class="bg-bgCard border border-borderSubtle rounded-3xl p-6 sm:p-12 text-center shadow-2xl">
+          
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accentEmerald bg-accentEmerald/10 border border-accentEmerald/25 px-3 py-1 rounded-full mb-4">
+            Hablemos de tu proyecto
+          </span>
+
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-4">
+            ¿Listo para mejorar tus videos o tu stream?
+          </h2>
+
+          <p class="text-textMuted text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+            Escribime por el canal que te quede más cómodo. Contame qué contenido hacés y armamos una propuesta a medida para tu canal.
+          </p>
+
+          <!-- Grilla de 4 botones de contacto directos -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 max-w-2xl mx-auto text-left">
+            
+            <!-- BOTÓN 1: WHATSAPP -->
+            <a href="https://wa.me/5492975342056" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3.5 p-4 rounded-xl bg-bgMain hover:bg-accentEmerald/10 border border-borderSubtle hover:border-accentEmerald/50 transition-all group">
+              <div class="w-10 h-10 rounded-lg bg-accentEmerald/15 text-accentEmerald flex items-center justify-center shrink-0">
+                <!-- Icono WhatsApp SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-xs text-textMuted">WhatsApp directo</span>
+                <span class="block text-sm font-semibold text-white truncate group-hover:text-accentEmerald transition-colors">
+                  297 534-2056
+                </span>
+              </div>
+            </a>
+
+            <!-- BOTÓN 2: DISCORD (Copia usuario al portapapeles con confirmación visual) -->
+            <button type="button" onclick="copyDiscord()" id="discordBtn"
+               class="flex items-center gap-3.5 p-4 rounded-xl bg-bgMain hover:bg-accentViolet/10 border border-borderSubtle hover:border-accentViolet/50 transition-all text-left group cursor-pointer">
+              <div class="w-10 h-10 rounded-lg bg-accentViolet/15 text-accentViolet flex items-center justify-center shrink-0">
+                <!-- Icono Discord SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span id="discordStatus" class="block text-xs text-textMuted">Discord (Clic para copiar)</span>
+                <span class="block text-sm font-semibold text-white truncate group-hover:text-accentViolet transition-colors">
+                  luccass19._30528
+                </span>
+              </div>
+            </button>
+
+            <!-- BOTÓN 3: INSTAGRAM -->
+            <a href="https://instagram.com/lucasnogueira_19" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-3.5 p-4 rounded-xl bg-bgMain hover:bg-accentViolet/10 border border-borderSubtle hover:border-accentViolet/50 transition-all group">
+              <div class="w-10 h-10 rounded-lg bg-accentViolet/15 text-accentViolet flex items-center justify-center shrink-0">
+                <!-- Icono Instagram SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-xs text-textMuted">Instagram</span>
+                <span class="block text-sm font-semibold text-white truncate group-hover:text-accentViolet transition-colors">
+                  @lucasnogueira_19
+                </span>
+              </div>
+            </a>
+
+            <!-- BOTÓN 4: EMAIL -->
+            <a href="mailto:nogueiralucas702@gmail.com"
+               class="flex items-center gap-3.5 p-4 rounded-xl bg-bgMain hover:bg-accentViolet/10 border border-borderSubtle hover:border-accentViolet/50 transition-all group">
+              <div class="w-10 h-10 rounded-lg bg-accentViolet/15 text-accentViolet flex items-center justify-center shrink-0">
+                <!-- Icono Email SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <span class="block text-xs text-textMuted">Correo electrónico</span>
+                <span class="block text-sm font-semibold text-white truncate group-hover:text-accentViolet transition-colors">
+                  nogueiralucas702@gmail.com
+                </span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER MINIMALISTA
+       ===================================================================== -->
+  <footer class="border-t border-borderSubtle py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-textMuted">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>
+        © <span id="year"></span> <strong class="text-white">Lucas Lescano</strong> (<span class="text-accentViolet font-semibold">LukzNG</span>). Todos los derechos reservados.
+      </p>
+      <p class="text-xs text-textMuted">
+        Edición de Video & Setup Técnico para Streamers
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPT INTERACTIVO (Año automático + Copiar usuario de Discord)
+       ===================================================================== -->
+  <script>
+    // Actualiza automáticamente el año en el pie de página
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Función para copiar el usuario de Discord al portapapeles sin usar alert()
+    function copyDiscord() {
+      const discordUser = 'luccass19._30528';
+      const statusLabel = document.getElementById('discordStatus');
+      const btn = document.getElementById('discordBtn');
+
+      // Crear input temporal compatible con todos los navegadores e iframes
+      const tempInput = document.createElement('input');
+      tempInput.value = discordUser;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        // Feedback visual positivo
+        statusLabel.textContent = '¡Usuario copiado al portapapeles!';
+        statusLabel.classList.remove('text-textMuted');
+        statusLabel.classList.add('text-accentEmerald', 'font-semibold');
+        btn.classList.add('border-accentEmerald/60');
+
+        setTimeout(() => {
+          statusLabel.textContent = 'Discord (Clic para copiar)';
+          statusLabel.classList.remove('text-accentEmerald', 'font-semibold');
+          statusLabel.classList.add('text-textMuted');
+          btn.classList.remove('border-accentEmerald/60');
+        }, 2500);
+      } catch (err) {
+        statusLabel.textContent = 'Usuario: ' + discordUser;
+      }
+
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
+```
